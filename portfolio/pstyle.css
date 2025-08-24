@@ -1,0 +1,143 @@
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Times New Roman", serif;   /* Body font */
+  background: #0d0d2b;
+  color: #fff;
+  text-align: center;
+  line-height: 1.9;
+  overflow-x: hidden;
+  font-size: 1.5rem;
+}
+
+/* 🌌 Galaxy background */
+.stars, .twinkling {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+}
+.stars { background: url('https://www.transparenttextures.com/patterns/stardust.png'); z-index: -2; }
+.twinkling {
+  background: url('https://www.transparenttextures.com/patterns/tiny-stars.png');
+  animation: moveStars 120s linear infinite;
+  z-index: -1;
+}
+@keyframes moveStars { from { background-position: 0 0; } to { background-position: -10000px 5000px; } }
+
+/* Headings */
+h1, h2, h3 {
+  font-family: "Times New Roman", serif;   /* Headings also Times New Roman */
+  margin-bottom: 20px;
+  font-size: 3rem;
+  animation: fadeGlow 3s ease-in-out infinite alternate;
+}
+h1.hero-title {
+  font-size: 4.8rem;
+  color: #ff99cc;
+  text-shadow: 0 0 25px #ff5fd1, 0 0 45px #7f5fff;
+}
+h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+  color: #ffb6f9;
+}
+h2::after {
+  content: "";
+  position: absolute;
+  left: 50%; transform: translateX(-50%);
+  bottom: 0;
+  width: 60%; height: 4px;
+  background: linear-gradient(90deg, #ff3cac, #2b86c5);
+  border-radius: 10px;
+  box-shadow: 0 0 12px #ff3cac, 0 0 25px #2b86c5;
+  animation: underline-glow 2s infinite alternate;
+}
+@keyframes underline-glow { from { width: 40%; opacity: 0.7; } to { width: 80%; opacity: 1; } }
+
+/* ✨ Heading animation */
+@keyframes fadeGlow {
+  from {
+    opacity: 0.6;
+    text-shadow: 0 0 10px #ff9bd2, 0 0 20px #7f5fff;
+  }
+  to {
+    opacity: 1;
+    text-shadow: 0 0 25px #ff3cac, 0 0 45px #2b86c5, 0 0 60px #ffb6f9;
+  }
+}
+
+/* Sections */
+.section { padding: 90px 10%; }
+
+/* Hero Section */
+.hero {
+  padding: 130px 10% 90px;
+  background: rgba(25, 5, 65, 0.6);
+  border-radius: 30px;
+  margin: 50px auto;
+  max-width: 1000px;
+  box-shadow: 0 0 45px rgba(255,150,255,0.5);
+}
+.hero-subtitle { font-size: 2rem; margin-bottom: 25px; }
+.hero-text { max-width: 750px; margin: 0 auto 25px; }
+.hero-img img {
+  margin-top: 35px;
+  width: 270px;
+  border-radius: 50%;
+  box-shadow: 0 0 40px #ff7edb;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  background: linear-gradient(90deg,#ff3cac,#2b86c5);
+  padding: 14px 30px;
+  border-radius: 35px;
+  text-decoration: none;
+  color: white;
+  font-size: 1.5rem;
+  margin: 12px;
+  transition: 0.3s;
+}
+.btn:hover { box-shadow: 0 0 30px #ff3cac, 0 0 40px #2b86c5; transform: scale(1.08); }
+.btn-outline { border: 3px solid #47c6ff; background: transparent; }
+.btn-outline:hover { background: #47c6ff; }
+
+/* Cards */
+.cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; margin-top: 35px; }
+.card {
+  background: rgba(255,255,255,0.05);
+  border-radius: 20px;
+  padding: 25px;
+  width: 300px;
+  text-align: center;
+  font-size: 1.6rem;
+  transition: 0.3s;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 18px rgba(200,100,200,0.4);
+  animation: float 6s ease-in-out infinite;
+}
+.card:hover { transform: translateY(-12px) scale(1.07); border: 2px solid #ff3cac; }
+
+/* Lists */
+.list { list-style: none; margin-top: 25px; }
+.list li {
+  background: rgba(255,255,255,0.05);
+  padding: 18px;
+  border-radius: 15px;
+  margin: 15px auto;
+  max-width: 650px;
+  font-size: 1.5rem;
+  transition: 0.3s;
+}
+.list li:hover { background: rgba(255,255,255,0.15); box-shadow: 0 0 25px #47c6ff; }
+
+/* Contact */
+.contact p, .contact a { font-size: 1.6rem; color: #ffe2ff; }
+.contact a:hover { text-shadow: 0 0 12px #ffb6f9, 0 0 25px #2b86c5; }
+
+/* Footer */
+footer { text-align: center; padding: 25px; margin-top: 50px; font-size: 1.4rem; }
+
+/* Animations */
+@keyframes float { 0%,100% {transform:translateY(0);} 50% {transform:translateY(-12px);} }
